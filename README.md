@@ -19,10 +19,11 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 - `agentloom.core.events`：结构化运行事件 `RunEvent` / `EventType`（不可变、JSON 可序列化）；
 - `agentloom.core.messages`：对话消息 `Message` / `MessageRole`；
 - `agentloom.core.protocols.Tool`：工具协议（`name` / `description` / `async invoke`）；
+- `agentloom.core.protocols.Memory` + `agentloom.memory.InMemoryMemory`：短期记忆协议与内存实现；
 - `agentloom.cli`：Typer 命令行入口（`agentloom --version`）；
 - `examples/minimal_tool.py`、最小测试集。
 
-暂不包含：Agent 运行时、Memory、Planner、注册表、FastAPI 运行器、MkDocs 文档站、CI。
+暂不包含：Agent 运行时、Planner、注册表、FastAPI 运行器、MkDocs 文档站、CI。
 这些按后续任务逐个落地；如需变更已有公共接口，先写 ADR。
 
 ## 快速开始
