@@ -10,6 +10,7 @@ from agentloom.core import (
     Planner,
     PlanStep,
     RunEvent,
+    RunTrace,
     Tool,
 )
 
@@ -25,6 +26,7 @@ __all__ = [
     "PlanStep",
     "Planner",
     "RunEvent",
+    "RunTrace",
     "Tool",
     "__version__",
 ]

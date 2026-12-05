@@ -71,8 +71,8 @@ class Planner(Protocol):
 class Agent(Protocol):
     """An agent that responds to user input, optionally using memory/tools.
 
-    ``run`` takes the user text and returns the agent's reply message. The
-    runner/event layer is a later milestone; agents stay protocol-only here.
+    ``run`` takes the user text and returns the agent's reply message.
+    Runners (see ``agentloom.runners``) wrap agents and emit event traces.
     """
 
     name: str

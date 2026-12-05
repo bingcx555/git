@@ -23,10 +23,11 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 - `agentloom.core.plans`：`Plan` / `PlanStep`（依赖必须是已出现的步骤，禁止重复 ID）；
 - `agentloom.core.protocols.Planner` / `Agent` + `agentloom.agents.SimplePlanner` / `SimpleAgent`：最小确定性实现（无模型厂商依赖）；
 - `agentloom.registry`：`ToolRegistry` / `MemoryRegistry` / `PlannerRegistry` 按名注册与查找（重复名报错、缺失名列出可用项）；
+- `agentloom.core.traces` + `agentloom.runners.LocalRunner`：结构化运行轨迹（`RunTrace`，可导出 JSON Lines）与本地运行器（`run` / `run_plan`，失败事件后向上抛出）；
 - `agentloom.cli`：Typer 命令行入口（`agentloom --version`）；
-- `examples/minimal_tool.py`、`examples/minimal_agent.py`、测试集。
+- `examples/minimal_tool.py`、`examples/minimal_agent.py`、`examples/run_with_trace.py`、测试集。
 
-暂不包含：Agent 运行时与事件落盘、FastAPI 运行器、MkDocs 文档站、CI。
+暂不包含：模型适配器、FastAPI 运行器、MkDocs 文档站、CI。
 这些按后续任务逐个落地；如需变更已有公共接口，先写 ADR。
 
 ## 快速开始
@@ -36,6 +37,7 @@ uv sync
 uv run agentloom --version
 uv run python examples/minimal_tool.py
 uv run python examples/minimal_agent.py
+uv run python examples/run_with_trace.py
 ```
 
 ## 开发
