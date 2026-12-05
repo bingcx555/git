@@ -1,0 +1,29 @@
+# ---- Node.js / pnpm ----
+node_modules/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+*.tgz
+
+# ---- 环境变量与凭据（禁止提交）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- 本地构建与修复产物 ----
+.acl-recovery/
+dsh-github-mcp-pkg/

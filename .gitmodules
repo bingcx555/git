@@ -1,0 +1,3 @@
+[submodule ".dsh/skills/github-cli-workflow"]
+	path = .dsh/skills/github-cli-workflow
+	url = https://github.com/oy-hellohi/github-cli-workflow-skill
