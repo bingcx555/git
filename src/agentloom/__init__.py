@@ -1,14 +1,29 @@
 """AgentLoom (灵织): build, compose, run, observe and evaluate agents."""
 
-from agentloom.core import EventType, Memory, Message, MessageRole, RunEvent, Tool
+from agentloom.core import (
+    Agent,
+    EventType,
+    Memory,
+    Message,
+    MessageRole,
+    Plan,
+    Planner,
+    PlanStep,
+    RunEvent,
+    Tool,
+)
 
 __version__ = "0.1.0"
 
 __all__ = [
+    "Agent",
     "EventType",
     "Memory",
     "Message",
     "MessageRole",
+    "Plan",
+    "PlanStep",
+    "Planner",
     "RunEvent",
     "Tool",
     "__version__",

@@ -12,6 +12,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any, Protocol, runtime_checkable
 
 from agentloom.core.messages import Message
+from agentloom.core.plans import Plan
 
 
 @runtime_checkable
@@ -50,4 +51,32 @@ class Memory(Protocol):
 
     async def clear(self) -> None:
         """Remove all stored messages."""
+        ...
+
+
+@runtime_checkable
+class Planner(Protocol):
+    """Turns a goal (and history) into an executable :class:`Plan`.
+
+    Implementations may be rule-based or model-backed; the protocol only
+    fixes the input/output contract.
+    """
+
+    async def plan(self, goal: str, history: Sequence[Message]) -> Plan:
+        """Return a plan for ``goal`` given the conversation ``history``."""
+        ...
+
+
+@runtime_checkable
+class Agent(Protocol):
+    """An agent that responds to user input, optionally using memory/tools.
+
+    ``run`` takes the user text and returns the agent's reply message. The
+    runner/event layer is a later milestone; agents stay protocol-only here.
+    """
+
+    name: str
+
+    async def run(self, user_input: str) -> Message:
+        """Process ``user_input`` and return the reply message."""
         ...
