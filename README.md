@@ -1,79 +1,63 @@
-# dsh-github
+# 灵织 / AgentLoom
 
-基于 [DeepSeek Harness (DSH)](https://github.com/deepseek-ai) 的 GitHub 集成工作区，包含 GitHub MCP 插件与 GitHub CLI 工作流 Skill 的本地配置。
+AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与工具链。它不是 Agent 客户端，
+也不是某个具体 AI 应用，而是给开发者用来构建、组合、运行、观测和评测 Agent 的基础设施。
 
-## 简介
+## 核心目标
 
-本仓库用于集中管理 DSH 侧的 GitHub 能力：
+1. 提供统一的 Agent 抽象：模型、工具、记忆、规划、执行循环。
+2. 提供工具链：CLI、配置、插件、协议适配、运行器、可观测性。
+3. 提供编排能力：单 Agent、多 Agent、工作流、依赖与并行。
+4. 保持轻量、可组合、可扩展，不做大而全平台。
+5. 每个阶段都必须可运行、可测试、可文档化。
 
-- **GitHub MCP 插件**：通过 npm 源安装 `dsh-github-mcp`，把 GitHub 官方 MCP server 接入 DSH，以 `mcp__github__*` 形式暴露仓库、Issue、PR 等工具。
-- **GitHub CLI 工作流 Skill**：位于 `.dsh/skills/github-cli-workflow`，提供本地 shell 下执行 GitHub 操作的规范与前置检查脚本。
+## 当前状态（0.1.0 骨架）
 
-## 目录结构
+本阶段只交付可运行的最小骨架与核心模型，后续能力按 issue 小步扩展：
 
-```text
-.
-├─ .dsh/
-│  └─ skills/
-│     └─ github-cli-workflow/   # GitHub CLI 工作流 Skill（submodule）
-├─ README.md
-└─ .gitignore
-```
+- `pyproject.toml`：Python ≥3.11、Pydantic v2、Typer，`uv` 管理依赖与锁文件；
+- `agentloom.core.events`：结构化运行事件 `RunEvent` / `EventType`（不可变、JSON 可序列化）；
+- `agentloom.core.messages`：对话消息 `Message` / `MessageRole`；
+- `agentloom.core.protocols.Tool`：工具协议（`name` / `description` / `async invoke`）；
+- `agentloom.cli`：Typer 命令行入口（`agentloom --version`）；
+- `examples/minimal_tool.py`、最小测试集。
 
-## 插件安装
+暂不包含：Agent 运行时、Memory、Planner、注册表、FastAPI 运行器、MkDocs 文档站、CI。
+这些按后续任务逐个落地；如需变更已有公共接口，先写 ADR。
 
-插件以 **npm 源**安装（不是 GitHub 源）：
-
-```powershell
-plugin_manager install_bundle dsh-github-mcp
-```
-
-当前 profile 中生效的版本为 `dsh-github-mcp@0.4.0`。
-
-### 配置
-
-在 DSH 界面进入 **设置 → GitHub MCP**：
-
-| 配置项 | 说明 |
-| --- | --- |
-| Token | GitHub PAT，写入 DSH 凭据中心后自动重连，无需重启 |
-| Toolsets | 启用的工具集，如 `repos`、`issues` |
-| Read-only | 只读模式下仅允许查询类操作 |
-| serverName | 工具命名空间前缀，默认 `github` |
-
-非密钥配置保存后即时生效；只有更换运行环境或调整插件包版本时才需要重启 DSH。
-
-### 状态自检
-
-```text
-github_token_status
-```
-
-该工具纯本地运行：返回 Token 是否已配置、来源（文件 / 环境变量）、是否可写，以及当前 MCP 连接状态；**不会解析、返回或记录 Token 明文**。
-
-## Skill 使用
-
-`github-cli-workflow` Skill 覆盖以下流程：
-
-- GitHub CLI 一次性设备登录
-- keyring / credential-store 保存凭据
-- `git credential` 配置与 clone / commit / push
-- Pull Request、Release、workflow scope
-- 远端重命名与安全的 Token 处理规范
-
-本地前置检查脚本：
+## 快速开始
 
 ```powershell
-pwsh -File .dsh/skills/github-cli-workflow/scripts/gh-preflight.ps1
+uv sync
+uv run agentloom --version
+uv run python examples/minimal_tool.py
 ```
 
-## 安全约定
+## 开发
 
-- Token 只存放在 DSH 凭据中心（`~/.dsh/.credentials.yaml`），**不写入仓库、提交信息、README 或命令行**。
-- 不把 `.env`、Cookie、证书等敏感文件提交到 Git。
-- 不在聊天或日志中回显 Token 明文。
-- 优先使用 `git` / `gh` 完成操作，不使用浏览器自动化。
+```powershell
+uv run ruff check .
+uv run mypy
+uv run pytest
+```
+
+提交信息使用 [Conventional Commits](https://www.conneventionalcommits.org/)，
+每个PR保持小而聚焦。
+
+## 架构原则
+
+- 核心与适配器分离：`core` 不依赖具体模型厂商、具体工具和具体存储。
+- 协议优先：清晰的 Tool / Agent / Memory / Planner / Runner / Event 接口。
+- 插件化：模型、工具、记忆、运行器都通过注册表加载（规划中）。
+- 可观测：每次运行产生结构化事件与轨迹（`RunEvent`）。
+- 安全默认：高风险工具调用必须支持人工确认策略（规划中）。
+- 不过度设计：MVP 只实现必要抽象，后续按 issue 扩展。
+
+## 技术栈
+
+Python 3.11+ · Pydantic v2 · asyncio · Typer · FastAPI（可选运行器）·
+pytest + pytest-asyncio · ruff + mypy · uv · MkDocs Material · GitHub Actions
 
 ## License
 
-MIT
+Apache-2.0，见 [LICENSE](LICENSE)。

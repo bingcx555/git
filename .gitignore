@@ -24,6 +24,19 @@ Desktop.ini
 *.swp
 *.swo
 
+# ---- Python / AgentLoom ----
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
 # ---- 本地构建与修复产物 ----
 .acl-recovery/
 dsh-github-mcp-pkg/
