@@ -25,7 +25,7 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 - `agentloom.registry`：`ToolRegistry` / `MemoryRegistry` / `PlannerRegistry` / `ModelRegistry` 按名注册与查找（重复名报错、缺失名列出可用项）；
 - `agentloom.core.protocols.Model` + `agentloom.models.EchoModel`：聊天补全协议与确定性回显适配器（无网络、无密钥，适合测试与示例）；
 - `agentloom.core.traces` + `agentloom.runners.LocalRunner`：结构化运行轨迹（`RunTrace`，可导出 JSON Lines）与本地运行器（`run` / `run_plan`，失败事件后向上抛出）；
-- `agentloom.cli`：Typer 命令行入口（`agentloom --version`）；
+- `agentloom.cli`：Typer 命令行（`--version`、`run`、`plan`、`components`、`echo`）；
 - `examples/minimal_tool.py`、`examples/minimal_agent.py`、`examples/run_with_trace.py`、`examples/minimal_model.py`、测试集。
 
 暂不包含：厂商模型适配器、FastAPI 运行器、MkDocs 文档站、CI。
@@ -36,6 +36,11 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 ```powershell
 uv sync
 uv run agentloom --version
+uv run agentloom run "ship the feature"
+uv run agentloom run "ship the feature" --trace
+uv run agentloom plan "ship the feature"
+uv run agentloom components
+uv run agentloom echo "hello loom"
 uv run python examples/minimal_tool.py
 uv run python examples/minimal_agent.py
 uv run python examples/run_with_trace.py
