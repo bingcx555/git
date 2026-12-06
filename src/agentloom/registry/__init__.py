@@ -1,5 +1,10 @@
-"""Component registries: named lookup for tools, memories and planners."""
+"""Component registries: named lookup for tools, memories, planners and models."""
 
-from agentloom.registry.registry import MemoryRegistry, PlannerRegistry, ToolRegistry
+from agentloom.registry.registry import (
+    MemoryRegistry,
+    ModelRegistry,
+    PlannerRegistry,
+    ToolRegistry,
+)
 
-__all__ = ["MemoryRegistry", "PlannerRegistry", "ToolRegistry"]
+__all__ = ["MemoryRegistry", "ModelRegistry", "PlannerRegistry", "ToolRegistry"]

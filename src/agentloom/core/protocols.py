@@ -68,6 +68,24 @@ class Planner(Protocol):
 
 
 @runtime_checkable
+class Model(Protocol):
+    """Chat-completion model client.
+
+    Implementations map a message history (and optional system prompt) to
+    one assistant reply. Provider-specific adapters live outside the core;
+    the deterministic ``EchoModel`` ships in ``agentloom.models``.
+    """
+
+    name: str
+
+    async def complete(
+        self, messages: Sequence[Message], *, system: str | None = None
+    ) -> Message:
+        """Return the model's assistant reply for ``messages``."""
+        ...
+
+
+@runtime_checkable
 class Agent(Protocol):
     """An agent that responds to user input, optionally using memory/tools.
 

@@ -3,7 +3,7 @@
 from agentloom.core.events import EventType, RunEvent
 from agentloom.core.messages import Message, MessageRole
 from agentloom.core.plans import Plan, PlanStep
-from agentloom.core.protocols import Agent, Memory, Planner, Tool
+from agentloom.core.protocols import Agent, Memory, Model, Planner, Tool
 from agentloom.core.traces import RunTrace
 
 __all__ = [
@@ -12,6 +12,7 @@ __all__ = [
     "Memory",
     "Message",
     "MessageRole",
+    "Model",
     "Plan",
     "PlanStep",
     "Planner",

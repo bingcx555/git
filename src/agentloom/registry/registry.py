@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from typing import Generic, TypeVar
 
-from agentloom.core.protocols import Memory, Planner, Tool
+from agentloom.core.protocols import Memory, Model, Planner, Tool
 
 T = TypeVar("T")
 
@@ -103,4 +103,8 @@ class MemoryRegistry(_BaseRegistry[Memory]):
 
 class PlannerRegistry(_BaseRegistry[Planner]):
     kind = "planner"
+
+
+class ModelRegistry(_BaseRegistry[Model]):
+    kind = "model"
 
