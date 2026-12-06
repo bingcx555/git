@@ -11,9 +11,10 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 4. 保持轻量、可组合、可扩展，不做大而全平台。
 5. 每个阶段都必须可运行、可测试、可文档化。
 
-## 当前状态（0.1.0 骨架）
+## 当前状态（0.1.0 首版）
 
-本阶段只交付可运行的最小骨架与核心模型，后续能力按 issue 小步扩展：
+v0.1.0 交付可运行、可测试的核心骨架（协议、确定性实现、注册表、运行器、CLI、CI），
+后续能力按 issue 小步扩展，变更记录见 [CHANGELOG.md](CHANGELOG.md)：
 
 - `pyproject.toml`：Python ≥3.11、Pydantic v2、Typer，`uv` 管理依赖与锁文件；
 - `agentloom.core.events`：结构化运行事件 `RunEvent` / `EventType`（不可变、JSON 可序列化）；
@@ -28,7 +29,7 @@ AgentLoom 是一个面向 Agent 构建、编排与工具连接的开源框架与
 - `agentloom.cli`：Typer 命令行（`--version`、`run`、`plan`、`components`、`echo`）；
 - `examples/minimal_tool.py`、`examples/minimal_agent.py`、`examples/run_with_trace.py`、`examples/minimal_model.py`、测试集。
 
-暂不包含：厂商模型适配器、FastAPI 运行器、MkDocs 文档站、CI。
+暂不包含：厂商模型适配器、FastAPI 运行器、MkDocs 文档站。
 这些按后续任务逐个落地；如需变更已有公共接口，先写 ADR。
 
 ## 快速开始
@@ -56,7 +57,8 @@ uv run pytest
 ```
 
 提交信息使用 [Conventional Commits](https://www.conneventionalcommits.org/)，
-每个PR保持小而聚焦。
+每个PR保持小而聚焦。CI（`.github/workflows/ci.yml`）在 Python 3.11/3.12/3.13 上
+运行 ruff + mypy + pytest，并做 CLI 冒烟。
 
 ## 架构原则
 
