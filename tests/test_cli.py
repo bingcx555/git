@@ -57,3 +57,10 @@ def test_cli_echo_prints_reply() -> None:
     result = runner.invoke(app, ["echo", "hello loom"])
     assert result.exit_code == 0
     assert result.output.strip() == "Echo: hello loom"
+
+
+def test_cli_web_help_lists_options() -> None:
+    result = runner.invoke(app, ["web", "--help"])
+    assert result.exit_code == 0
+    assert "--host" in result.output
+    assert "--port" in result.output

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>灵织 AgentLoom</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121826; --panel2:#171f31; --line:#232c42;
+    --text:#e8ecf6; --muted:#8b96b0; --accent:#7c6cff; --accent2:#4cc9f0;
+    --ok:#3ecf8e; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:ui-sans-system,system-ui,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(124,108,255,.18), transparent 60%),
+      radial-gradient(700px 420px at 90% 0%, rgba(76,201,240,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{
+    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;
+    box-shadow:0 10px 30px rgba(124,108,255,.35);
+  }
+  .brand h1{font-size:20px;margin:0;letter-spacing:.02em}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .pill{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+    padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+  .pill b{color:var(--ok);font-weight:600}
+  .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:18px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .card .sub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+  textarea,input[type=text]{width:100%;background:#0d1322;border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;outline:none;resize:vertical}
+  textarea:focus,input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,108,255,.18)}
+  .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  button.primary{appearance:none;border:0;cursor:pointer;color:#fff;font-weight:600;font-size:14px;
+    padding:11px 20px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5a4bff);
+    box-shadow:0 10px 24px rgba(124,108,255,.35)}
+  button.primary:disabled{opacity:.55;cursor:not-allowed}
+  button.ghost{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:10px 16px;border-radius:12px;cursor:pointer;font-size:13px}
+  .hint{color:var(--muted);font-size:12px}
+  .reply{margin-top:18px;background:#0d1322;border:1px solid var(--line);border-radius:12px;
+    padding:16px;min-height:88px;white-space:pre-wrap;line-height:1.7;font-size:15px}
+  .reply .empty{color:var(--muted)}
+  .steps{margin:14px 0 0;padding:0;list-style:none}
+  .steps li{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line);align-items:flex-start}
+  .steps .no{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;background:rgba(124,108,255,.16);color:#b7adff;border:1px solid rgba(124,108,255,.35)}
+  .steps .t{font-weight:600}
+  .steps .d{color:var(--muted);font-size:12px;margin-top:2px;word-break:break-all}
+  .events{max-height:420px;overflow:auto}
+  .event{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:12px}
+  .event:first-child{border-top:0}
+  .event .type{flex:0 0 auto;padding:3px 9px;border-radius:999px;font-family:ui-monospace,Consolas,monospace;
+    background:rgba(76,201,240,.12);color:#9adcff;border:1px solid rgba(76,201,240,.25)}
+  .event .meta{color:var(--muted);font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;font-size:13px;margin-top:6px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;word-break:break-all}
+  .err{color:#ff9aa8}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding-top:20px}
+  code{font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">织</div>
+      <div>
+        <h1>灵织 AgentLoom</h1>
+        <p>构建、组合、运行、观测 Agent 的极简控制台</p>
+      </div>
+    </div>
+    <div class="pill" id="statusPill">● 连接中…</div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>运行 Agent</h2>
+      <p class="sub">选择模式，输入目标或文本。回复、计划步骤与事件轨迹实时呈现在右侧。</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="run" type="button">Agent 运行</button>
+        <button class="tab" data-mode="plan" type="button">生成计划</button>
+        <button class="tab" data-mode="echo" type="button">Echo 模型</button>
+      </div>
+      <label id="inputLabel" for="goalInput">目标</label>
+      <textarea id="goalInput" rows="3" placeholder="例如：给灵织加一个可观测运行器">给灵织加一个可观测运行器</textarea>
+      <div class="row">
+        <button class="primary" id="runBtn" type="button">运行</button>
+        <button class="ghost" id="sampleBtn" type="button">换一个示例</button>
+        <span class="hint" id="modeHint">SimpleAgent · 内存 · LocalRunner</span>
+      </div>
+      <div class="reply" id="replyBox"><span class="empty">回复将在这里显示。</span></div>
+      <ol class="steps" id="stepsList"></ol>
+    </section>
+
+    <aside>
+      <section class="card" style="margin-bottom:18px">
+        <h2>运行信息</h2>
+        <dl class="kv">
+          <dt>版本</dt><dd id="metaVersion">—</dd>
+          <dt>运行 ID</dt><dd id="metaRunId">—</dd>
+          <dt>规划器</dt><dd>simple</dd>
+          <dt>模型</dt><dd>echo</dd>
+          <dt>记忆</dt><dd>in-memory（本页会话）</dd>
+        </dl>
+      </section>
+      <section class="card">
+        <h2>事件轨迹</h2>
+        <p class="sub">每次运行的结构化事件（RunEvent），按发生顺序排列。</p>
+        <div class="events" id="eventsBox"><p class="hint">暂无事件，运行后显示。</p></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>AgentLoom · Python 3.11+ · FastAPI 可选运行器 · <code>uv run agentloom web</code></footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let mode = 'run';
+const samples = ['给灵织加一个可观测运行器', '实现一个最小工具调用示例', '为新功能写一份发布说明'];
+const hints = {
+  run: 'SimpleAgent · 内存 · LocalRunner',
+  plan: 'SimplePlanner · 仅规划不执行',
+  echo: 'EchoModel · 确定性回显'
+};
+const labels = { run: '目标', plan: '目标', echo: '文本' };
+
+document.querySelectorAll('.tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    $('#inputLabel').textContent = labels[mode];
+    $('#modeHint').textContent = hints[mode];
+  });
+});
+
+$('#sampleBtn').addEventListener('click', () => {
+  const next = samples[(samples.indexOf($('#goalInput').value.trim()) + 1) % samples.length] || samples[0];
+  $('#goalInput').value = next;
+});
+
+function showError(msg) {
+  $('#replyBox').innerHTML = '<span class="err"></span>';
+  $('#replyBox .err').textContent = '出错：' + msg;
+}
+function renderSteps(steps) {
+  const list = $('#stepsList');
+  list.innerHTML = '';
+  (steps || []).forEach((s, i) => {
+    const li = document.createElement('li');
+    const no = document.createElement('div'); no.className = 'no'; no.textContent = String(i + 1);
+    const body = document.createElement('div');
+    const t = document.createElement('div'); t.className = 't'; t.textContent = s.title;
+    const d = document.createElement('div'); d.className = 'd';
+    d.textContent = s.description ? ('目标：' + s.description) : '';
+    body.append(t, d); li.append(no, body); list.appendChild(li);
+  });
+}
+function renderEvents(events) {
+  const box = $('#eventsBox');
+  if (!events || !events.length) { box.innerHTML = '<p class="hint">暂无事件，运行后显示。</p>'; return; }
+  box.innerHTML = '';
+  events.forEach((e) => {
+    const row = document.createElement('div'); row.className = 'event';
+    const type = document.createElement('span'); type.className = 'type'; type.textContent = e.type;
+    const meta = document.createElement('span'); meta.className = 'meta';
+    meta.textContent = e.timestamp + '  ·  ' + JSON.stringify(e.payload || {});
+    row.append(type, meta); box.appendChild(row);
+  });
+}
+
+async function submit() {
+  const value = $('#goalInput').value.trim();
+  const btn = $('#runBtn');
+  if (!value) { showError('输入不能为空'); return; }
+  btn.disabled = true; btn.textContent = '运行中…';
+  try {
+    const path = mode === 'run' ? '/api/run' : mode === 'plan' ? '/api/plan' : '/api/echo';
+    const key = mode === 'echo' ? 'text' : 'goal';
+    const res = await fetch(path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ [key]: value })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || ('HTTP ' + res.status));
+    if (mode === 'run') {
+      $('#replyBox').textContent = data.reply;
+      $('#metaRunId').textContent = data.run_id || '—';
+      renderEvents(data.events);
+      renderSteps([]);
+      // Derive steps from the reply chain for a quick visual summary.
+      const titles = (data.reply || '').split(' -> ').map((s) => s.trim()).filter(Boolean);
+      renderSteps(titles.map((t) => ({ title: t, description: value })));
+    } else if (mode === 'plan') {
+      $('#replyBox').textContent = '已为目标“' + data.goal + '”生成计划，共 ' + data.steps.length + ' 步。';
+      $('#metaRunId').textContent = data.plan_id || '—';
+      renderSteps(data.steps);
+      renderEvents([]);
+    } else {
+      $('#replyBox').textContent = data.reply;
+      $('#metaRunId').textContent = '—';
+      renderSteps([]); renderEvents([]);
+    }
+  } catch (err) {
+    showError(err.message || String(err));
+  } finally {
+    btn.disabled = false; btn.textContent = '运行';
+  }
+}
+
+$('#runBtn').addEventListener('click', submit);
+$('#goalInput').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') submit();
+});
+
+(async function boot() {
+  try {
+    const res = await fetch('/api/meta');
+    const data = await res.json();
+    $('#metaVersion').textContent = 'v' + data.version;
+    $('#statusPill').innerHTML = '● 已连接 · v' + data.version;
+  } catch {
+    $('#metaVersion').textContent = '离线';
+    $('#statusPill').textContent = '● 未连接（请用 agentloom web 启动）';
+  }
+})();
+</script>
+</body>
+</html>

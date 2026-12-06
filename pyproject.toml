@@ -30,6 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 server = [
   "fastapi>=0.110,<1.0",
+  "uvicorn>=0.29,<1.0",
 ]
 
 [project.scripts]
@@ -41,6 +42,7 @@ Repository = "https://github.com/bingcx555/git"
 
 [dependency-groups]
 dev = [
+  "httpx2>=0.28",
   "mypy>=1.10",
   "pytest>=8.0",
   "pytest-asyncio>=0.23",
@@ -48,6 +50,9 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
+packages = ["src/agentloom"]
+
+[tool.hatch.build.targets.sdist]
 packages = ["src/agentloom"]
 
 [tool.ruff]

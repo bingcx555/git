@@ -26,10 +26,11 @@ v0.1.0 交付可运行、可测试的核心骨架（协议、确定性实现、�
 - `agentloom.registry`：`ToolRegistry` / `MemoryRegistry` / `PlannerRegistry` / `ModelRegistry` 按名注册与查找（重复名报错、缺失名列出可用项）；
 - `agentloom.core.protocols.Model` + `agentloom.models.EchoModel`：聊天补全协议与确定性回显适配器（无网络、无密钥，适合测试与示例）；
 - `agentloom.core.traces` + `agentloom.runners.LocalRunner`：结构化运行轨迹（`RunTrace`，可导出 JSON Lines）与本地运行器（`run` / `run_plan`，失败事件后向上抛出）；
-- `agentloom.cli`：Typer 命令行（`--version`、`run`、`plan`、`components`、`echo`）；
+- `agentloom.cli`：Typer 命令行（`--version`、`run`、`plan`、`components`、`echo`、`web`）；
+- `agentloom.web`：FastAPI 可选运行器 + 简洁高级单页图形控制台（Agent 运行 / 计划 / Echo 三模式，右侧事件轨迹）；
 - `examples/minimal_tool.py`、`examples/minimal_agent.py`、`examples/run_with_trace.py`、`examples/minimal_model.py`、测试集。
 
-暂不包含：厂商模型适配器、FastAPI 运行器、MkDocs 文档站。
+暂不包含：厂商模型适配器、MkDocs 文档站。
 这些按后续任务逐个落地；如需变更已有公共接口，先写 ADR。
 
 ## 快速开始
@@ -42,6 +43,8 @@ uv run agentloom run "ship the feature" --trace
 uv run agentloom plan "ship the feature"
 uv run agentloom components
 uv run agentloom echo "hello loom"
+uv sync --extra server
+uv run agentloom web --host 127.0.0.1 --port 8000
 uv run python examples/minimal_tool.py
 uv run python examples/minimal_agent.py
 uv run python examples/run_with_trace.py
